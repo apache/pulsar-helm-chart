@@ -154,9 +154,13 @@ spec:
               name: {{ $key }}
             {{- end}}
           resources:
+          {{- if .Values.oxia.server.resources }}
+            {{- toYaml .Values.oxia.server.resources | nindent 12 }}
+          {{- else }}
             limits:
               cpu: {{ .Values.oxia.server.cpuLimit }}
               memory: {{ .Values.oxia.server.memoryLimit }}
+          {{- end }}
           volumeMounts:
             {{- if include "pulsar.emptyDirVolumes.enabled" (dict "securityContext" .Values.oxia.server.containerSecurityContext "volumes" $edv "root" .) }}
             {{- include "pulsar.emptyDirVolumes.mounts" $edv | nindent 12 }}

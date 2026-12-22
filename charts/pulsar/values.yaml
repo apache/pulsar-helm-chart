@@ -989,8 +989,18 @@ oxia:
       metricRelabelings:
         # - action: labeldrop
         #   regex: cluster
+    # CPU and memory limits for the coordinator pod, used only when `resources` is empty
     cpuLimit: 100m
     memoryLimit: 128Mi
+    # Full container resources, replacing cpuLimit and memoryLimit when set, e.g. to set
+    # requests or drop the CPU limit
+    # resources:
+    #   requests:
+    #     cpu: 100m
+    #     memory: 128Mi
+    #   limits:
+    #     memory: 128Mi
+    resources: {}
     ports:
       internal: 6649
       metrics: 8080
@@ -1042,10 +1052,19 @@ oxia:
         # - action: labeldrop
         #   regex: cluster
     replicas: 3
-    # CPU limit for the server pod
+    # CPU limit for the server pod, used only when `resources` is empty
     cpuLimit: 1
-    # Memory limit for the server pod
+    # Memory limit for the server pod, used only when `resources` is empty
     memoryLimit: 1Gi
+    # Full container resources, replacing cpuLimit and memoryLimit when set, e.g. to set
+    # requests or drop the CPU limit
+    # resources:
+    #   requests:
+    #     cpu: 1
+    #     memory: 1Gi
+    #   limits:
+    #     memory: 1Gi
+    resources: {}
     # Oxia database cache size in MB
     dbCacheSizeMb: 512
     # Whether the Oxia server fsyncs write-ahead-log data to disk after each write.

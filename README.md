@@ -565,7 +565,9 @@ components:
 an Oxia coordinator and an Oxia server StatefulSet with 3 replicas, and configures the brokers and bookies to
 use Oxia. Size Oxia for your workload with the `oxia` values, such as `oxia.server.replicas`,
 `oxia.server.cpuLimit`, `oxia.server.memoryLimit`, `oxia.server.dbCacheSizeMb`, `oxia.server.storageSize`,
-`oxia.initialShardCount` and `oxia.replicationFactor`.
+`oxia.initialShardCount` and `oxia.replicationFactor`. To set CPU and memory requests, or to run without a
+CPU limit, set `oxia.server.resources` or `oxia.coordinator.resources`; either one replaces that component's
+`cpuLimit` and `memoryLimit`.
 
 If you run Pulsar Functions on Oxia, you must also enable `FileSystemPackagesStorage`. See
 [Pulsar Functions package storage](#pulsar-functions-package-storage-required-for-oxia).
