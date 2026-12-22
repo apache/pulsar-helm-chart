@@ -24,4 +24,4 @@
 # Chart versions before 4.6.0 can't run the apachepulsar/pulsar 4.0.x image (they hard-code a BookKeeper
 # statsProviderClass that isn't included in it), so upgrade tests must start from 4.6.0 or later.
 defaultPulsarImageRepository: apachepulsar/pulsar
-defaultPulsarImageTag: 4.0.14
+defaultPulsarImageTag: 4.0.15
